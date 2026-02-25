@@ -33,6 +33,7 @@ ENV MYSQL_HOST=mysql
 ENV MYSQL_PORT=3306
 ENV MYSQL_DBNAME=pdns
 ENV MYSQL_USER=pdns
+ENV MYSQL_GROUP=pdns
 ENV MYSQL_PASSFILE=/run/secrets/powerdns-mysql-password
 
 HEALTHCHECK --interval=10s --timeout=10s --retries=3 --start-period=2s CMD ["pdns_control", "rping"]

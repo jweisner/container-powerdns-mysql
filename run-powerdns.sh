@@ -9,4 +9,5 @@
     --gmysql-dbname=$MYSQL_DBNAME \
     --gmysql-user=$MYSQL_USER \
     --gmysql-password=$MYSQL_PASSWORD \
+    --gmysql-group=${MYSQL_GROUP} \
     --gmysql-innodb-read-committed=no
