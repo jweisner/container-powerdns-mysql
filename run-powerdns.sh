@@ -1,5 +1,7 @@
 #!/bin/ash
 
+mysql_password=`cat $MYSQL_PASSFILE`
+
 /usr/sbin/pdns_server \
     --disable-syslog \
     --load-modules=gmysql \
@@ -8,6 +10,6 @@
     --gmysql-port=$MYSQL_PORT \
     --gmysql-dbname=$MYSQL_DBNAME \
     --gmysql-user=$MYSQL_USER \
-    --gmysql-password=$MYSQL_PASSWORD \
+    --gmysql-password=$mysql_password \
     --gmysql-group=${MYSQL_GROUP} \
     --gmysql-innodb-read-committed=no
