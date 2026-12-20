@@ -1,0 +1,36 @@
+FROM docker.io/library/alpine:<%= image.vars['alpine_version'] %>
+
+<%= snippet('labels', binding) -%>
+
+RUN apk upgrade --no-cache \
+ && apk add --no-cache pdns-backend-mariadb
+
+<%= snippet('tini', binding) -%>
+
+<%= snippet('container-entrypoint', binding) -%>
+
+ADD 20-powerdns-mysql-password.sh /container-entrypoint.d/20-powerdns-mysql-password.sh
+ADD run-powerdns.sh /run-powerdns.sh
+RUN chmod +x /run-powerdns.sh
+
+RUN mkdir -p /var/run/pdns && chown pdns:pdns /var/run/pdns
+
+RUN mkdir -p /etc/pdns/conf.d
+ADD pdns.conf /etc/pdns/pdns.conf
+ADD pdns-mysql.conf /etc/pdns/conf.d/pdns-mysql.conf
+
+USER pdns
+EXPOSE 53/udp
+EXPOSE 53/tcp
+EXPOSE 8081/tcp
+
+ENV MYSQL_HOST=mysql
+ENV MYSQL_PORT=3306
+ENV MYSQL_DBNAME=pdns
+ENV MYSQL_USER=pdns
+ENV MYSQL_GROUP=pdns
+ENV MYSQL_PASSFILE=/run/secrets/powerdns-mysql-password
+
+HEALTHCHECK --interval=10s --timeout=10s --retries=3 --start-period=2s CMD ["pdns_control", "rping"]
+ENTRYPOINT ["/tini", "--", "/container-entrypoint.sh"]
+CMD ["/run-powerdns.sh"]

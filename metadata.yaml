@@ -1,0 +1,10 @@
+---
+image_name: powerdns-mariadb
+maintainer: 'github.com/jweisner'
+registries:
+  # index.docker.io, not docker.io: crucible drops "docker.io" from the name and
+  # podman then tags the image localhost/jwei/..., which cannot be pushed.
+  - url: index.docker.io
+    project: jwei
+vars:
+  alpine_version: '3.24'
